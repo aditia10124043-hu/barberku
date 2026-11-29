@@ -1,23 +1,22 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\RoleMiddleware;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => redirect()->route('home'));
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::middleware(Authenticate::class)->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
+    Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+
+    Route::middleware(RoleMiddleware::class . ':admin')->group(function () {
+        Route::resource('services', ServiceController::class)->except(['index', 'show']);
+    });
+});

@@ -2,27 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Barber;
+use App\Models\Customer;
+use App\Models\Service;
+use App\Models\Transaction;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('auth');
     }
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
     public function index()
     {
-        return view('home');
+        $stats = [
+            'services' => Service::count(),
+            'barbers' => Barber::count(),
+            'customers' => Customer::count(),
+            'transactions_today' => Transaction::whereDate('created_at', today())->count(),
+        ];
+
+        return view('home', compact('stats'));
     }
 }
