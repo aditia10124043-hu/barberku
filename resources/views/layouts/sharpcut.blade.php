@@ -25,6 +25,9 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('barbers.*') ? 'active' : '' }}" href="{{ route('barbers.index') }}">Barber</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}" href="{{ route('customers.index') }}">Pelanggan</a>
+                    </li>
                 </ul>
                 @auth
                 <div class="dropdown">

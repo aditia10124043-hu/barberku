@@ -7,6 +7,7 @@ use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CustomerController;
 
 Route::get('/', fn () => redirect()->route('home'));
 
@@ -15,6 +16,7 @@ Auth::routes();
 // Semua halaman di bawah ini wajib login
 Route::middleware(Authenticate::class)->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
 
     // Admin dan kasir boleh melihat daftar layanan dan barber
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
@@ -24,6 +26,7 @@ Route::middleware(Authenticate::class)->group(function () {
     Route::middleware(RoleMiddleware::class . ':admin')->group(function () {
         Route::resource('services', ServiceController::class)->except(['index', 'show']);
         Route::resource('barbers', BarberController::class)->except(['index', 'show']);
+        Route::resource('customers', CustomerController::class)->except(['index', 'show']);
         Route::patch('/barbers/{barber}/toggle', [BarberController::class, 'toggle'])->name('barbers.toggle');
     });
 });
