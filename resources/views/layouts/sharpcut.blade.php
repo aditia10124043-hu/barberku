@@ -28,6 +28,9 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}" href="{{ route('customers.index') }}">Pelanggan</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}" href="{{ route('transactions.create') }}">Transaksi</a>
+                    </li>
                 </ul>
                 @auth
                 <div class="dropdown">

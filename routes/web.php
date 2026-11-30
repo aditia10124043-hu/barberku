@@ -8,6 +8,7 @@ use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\TransactionController;
 
 Route::get('/', fn () => redirect()->route('home'));
 
@@ -17,6 +18,9 @@ Auth::routes();
 Route::middleware(Authenticate::class)->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
+    Route::get('/transactions/create', [TransactionController::class, 'create'])->name('transactions.create');
+    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
 
     // Admin dan kasir boleh melihat daftar layanan dan barber
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
