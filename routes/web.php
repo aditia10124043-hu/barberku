@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\ReportController;
 
 Route::get('/', fn () => redirect()->route('home'));
 
@@ -32,5 +33,6 @@ Route::middleware(Authenticate::class)->group(function () {
         Route::resource('barbers', BarberController::class)->except(['index', 'show']);
         Route::resource('customers', CustomerController::class)->except(['index', 'show']);
         Route::patch('/barbers/{barber}/toggle', [BarberController::class, 'toggle'])->name('barbers.toggle');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     });
 });
