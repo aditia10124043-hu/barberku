@@ -8,10 +8,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Transaction extends Model
 {
-    protected $fillable = ['invoice_no', 'user_id', 'customer_id', 'total', 'payment_method', 'paid_at'];
+    protected $fillable = [
+        'invoice_no',
+        'user_id',
+        'customer_id',
+        'total',
+        'paid_amount',
+        'change_amount',
+        'payment_method',
+        'status',
+        'paid_at',
+        'haircut_notes',
+        'cancelled_at',
+        'cancelled_by',
+        'cancellation_reason',
+    ];
 
     protected $casts = [
         'paid_at' => 'datetime',
+        'cancelled_at' => 'datetime',
     ];
 
     public function user(): BelongsTo
@@ -22,6 +37,11 @@ class Transaction extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function cancelledBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cancelled_by');
     }
 
     public function items(): HasMany

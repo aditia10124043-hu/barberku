@@ -35,9 +35,6 @@
                         <a class="nav-link {{ request()->routeIs('transactions.index', 'transactions.show') ? 'active' : '' }}" href="{{ route('transactions.index') }}">Riwayat</a>
                     </li>
                     @if (auth()->check() && auth()->user()->role === 'admin')
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">Laporan</a>
-                        </li>
                     @endif
                 </ul>
                 @auth

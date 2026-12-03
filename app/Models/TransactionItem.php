@@ -7,7 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TransactionItem extends Model
 {
-    protected $fillable = ['transaction_id', 'service_id', 'barber_id', 'price', 'qty'];
+    protected $fillable = [
+        'transaction_id',
+        'service_id',
+        'service_name_snapshot',
+        'barber_id',
+        'price',
+        'qty',
+    ];
 
     public function transaction(): BelongsTo
     {
