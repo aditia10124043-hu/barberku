@@ -39,5 +39,6 @@ class DatabaseSeeder extends Seeder
         Barber::create(['name' => 'Fajar', 'phone' => '081200000002']);
 
         Customer::create(['name' => 'Budi', 'phone' => '081300000001']);
+        $this->call(TransactionSeeder::class);
     }
 }
