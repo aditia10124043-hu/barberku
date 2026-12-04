@@ -1,66 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# SharpCut POS
+ 
+Aplikasi web kasir (Point of Sale) untuk barbershop, dibuat dengan Laravel sebagai Tugas Pengganti UTS mata kuliah Penerapan Teknologi Internet.
+ 
+## Deskripsi Aplikasi
+ 
+SharpCut POS membantu barbershop mencatat transaksi layanan secara rapi dan tersimpan di database. Tanpa aplikasi, pencatatan manual rawan salah hitung, nomor nota tidak berurutan, dan riwayat sulit dicari. Aplikasi ini menyimpan data layanan, barber, dan pelanggan, menghitung total otomatis, mencatat pembayaran, serta menyimpan riwayat transaksi yang bisa disaring dan dibatalkan oleh admin.
+ 
+## Fitur Utama
+ 
+- **Login (authentication)** dengan dua peran: `admin` dan `kasir`. Pendaftaran akun dinonaktifkan, akun dibuat lewat seeder.
+- **Hak akses (middleware role)**: admin mengelola data master dan membatalkan transaksi; kasir hanya melihat data master dan membuat transaksi.
+- **CRUD Layanan**: nama, harga, durasi, dengan pencarian dan paginasi.
+- **CRUD Barber**: nama, telepon, status aktif/nonaktif.
+- **CRUD Pelanggan**: nama dan nomor telepon (unik).
+- **Transaksi kasir**: pilih pelanggan, tambah beberapa layanan dengan barber dan jumlah, pembayaran tunai atau QRIS, total dihitung di server, nomor invoice otomatis, dan struk.
+- **Riwayat transaksi** dengan pencarian invoice/pelanggan serta filter metode bayar, status, dan tanggal.
+- **Pembatalan transaksi** (khusus admin) dengan alasan wajib. Transaksi tidak dihapus agar riwayat tetap utuh.
+- **Validasi form** di setiap input dan **proteksi CSRF** di semua form.
+ 
+## Teknologi
+ 
+- PHP 8.3 atau lebih baru
+- Laravel 13 (routing, controller, Eloquent ORM, migration, seeder, Blade)
+- MySQL
+- Bootstrap 5 (dimuat dari CDN, jadi perlu koneksi internet)
+- Laravel UI untuk autentikasi
+ 
+## Cara Menjalankan
+ 
+Persyaratan: PHP 8.3+, Composer, dan MySQL (contoh: Laragon).
+ 
+1. Clone repository dan masuk ke foldernya:
+```
+git clone https://github.com/aditia10124043-hu/barberku.git
+cd barberku
+```
+2. Pasang dependensi:
+```
+composer install
+```
+3. Salin file konfigurasi dan buat application key:
+```
+copy .env.example .env
+php artisan key:generate
+```
+   (di Linux/macOS: `cp .env.example .env`)
+4. Buat database kosong bernama `sharpcut_pos` di MySQL (misalnya lewat phpMyAdmin), lalu sesuaikan di `.env`:
+```
+DB_DATABASE=sharpcut_pos
+DB_USERNAME=root
+DB_PASSWORD=
+```
+5. Buat tabel dan isi data contoh:
+```
+php artisan migrate --seed
+```
+6. Jalankan aplikasi. Dengan Laragon, buka `http://barberku.test` (nama folder harus `barberku`). Alternatif:
+```
+php artisan serve
+```
+   lalu buka `http://127.0.0.1:8000`.
+ 
+### Akun contoh (hasil seeder, hanya untuk pengembangan lokal)
+ 
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@sharpcut.test | password |
+| Kasir | kasir@sharpcut.test | password |
+ 
+## Struktur Database
+ 
+Tabel utama: `users`, `services`, `barbers`, `customers`, `transactions`, `transaction_items`. Relasi: satu user mencatat banyak transaksi, satu pelanggan melakukan banyak transaksi, satu transaksi memiliki banyak item, dan setiap item menghubungkan satu layanan dengan satu barber.
+ 
+## Anggota Kelompok
+ 
+| Nama | NIM | Kelas |
+|---|---|---|
+| [Khairul Indra Styawan] | [10124006] | [IF-1] |
+| [Aditia Pramudia] | [10124043] | [IF-1] |
